@@ -1,0 +1,9 @@
+fastapi==0.168.3
+starlette==1.11.2
+uvicorn==0.34.2
+httpx==0.28.1
+python-multipart==0.0.37
+numpy==2.2.6
+faster-whisper==1.2.1
+ctranslate2==4.8.1
+websockets==15.0.1
