@@ -3,10 +3,10 @@ set -euo pipefail
 root=${0:A:h:h}
 cd "$root"
 export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}
-export LOI_VERSION=${LOI_VERSION:-0.1.0-beta.1}
-export LOI_BUILD=${LOI_BUILD:-1}
-swift build -c release -Xswiftc -file-prefix-map -Xswiftc "$root=/loi" -Xswiftc -debug-prefix-map -Xswiftc "$root=/loi"
-binary=$(swift build -c release --show-bin-path)/Loi
+export LOI_VERSION=${LOI_VERSION:-0.1.0-beta.2}
+export LOI_BUILD=${LOI_BUILD:-2}
+swift build -c release --arch arm64 --arch x86_64 -Xswiftc -file-prefix-map -Xswiftc "$root=/loi" -Xswiftc -debug-prefix-map -Xswiftc "$root=/loi"
+binary=$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/Loi
 mkdir -p dist
 stage=$(mktemp -d "$root/dist/staging.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
@@ -15,6 +15,7 @@ mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
 cp "$binary" "$bundle/Contents/MacOS/Loi"
 # Strip linker debug-map entries, which otherwise contain absolute object paths.
 /usr/bin/strip -S "$bundle/Contents/MacOS/Loi"
+[[ $(lipo -archs "$bundle/Contents/MacOS/Loi") == *arm64* && $(lipo -archs "$bundle/Contents/MacOS/Loi") == *x86_64* ]]
 export LOI_BUNDLE="$bundle"
 python3 - <<'PY'
 import os,plistlib

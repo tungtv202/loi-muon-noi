@@ -14,6 +14,6 @@ Create the source archive with `python3 scripts/package-source.py`. It uses an e
 
 Build without installation using `scripts/package-app.sh`. Nothing in these scripts deploys to a personal server or publishes to GitHub.
 
-For a local preview release, run `LOI_VERSION=0.1.0-beta.1 python3 scripts/package-release.py` after native and gateway tests pass. It forces ad-hoc signing, audits the app and source archive, verifies the extracted app signature, and writes SHA-256 checksums. It requires gitleaks on PATH.
+For a local preview release, run `LOI_VERSION=0.1.0-beta.2 python3 scripts/package-release.py` after native and gateway tests pass. It builds arm64 and x86_64, forces ad-hoc signing, audits the app and source archive, mounts the DMG read-only to verify its contents/signature, and writes SHA-256 checksums. It requires gitleaks on PATH.
 
-Pushing a version tag such as `v0.1.0-beta.1` runs the native and gateway checks on GitHub, then builds audited assets and publishes a GitHub prerelease. The release job alone receives repository contents-write permission. Never move or reuse a published tag to replace a build; make a new version instead.
+Pushing a version tag such as `v0.1.0-beta.2` runs the native and gateway checks on GitHub, then builds the Universal DMG and source ZIP and publishes a GitHub prerelease. The release job alone receives repository contents-write permission. Never move or reuse a published tag to replace a build; make a new version instead.

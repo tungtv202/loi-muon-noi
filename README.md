@@ -32,7 +32,7 @@ Captured from the native community build with sample terminology. These screens 
 
 Requirements: macOS 15 or newer, full Xcode with Swift 6 for builds, Python 3.12 for the gateway, and Ollama for text processing. The normal gateway target is Linux with a compatible NVIDIA GPU and CUDA/cuDNN runtime. CPU mode is available for experiments but has not been benchmarked for interactive use.
 
-Download an Apple Silicon app preview and matching source ZIP from [Releases](https://github.com/tungtv202/loi-muon-noi/releases). Previews are ad-hoc signed and require your own gateway configuration. Checksums and license status accompany the downloads.
+Download the **Universal DMG installer** for Apple Silicon and Intel from [Releases](https://github.com/tungtv202/loi-muon-noi/releases). Open the `.dmg`, drag **Lời Community.app** onto **Applications**, then open it from Applications. Running the Mac app requires macOS 15 or newer and your own gateway configuration; Xcode and Python are needed only for building source or hosting the gateway. Previews are ad-hoc signed. Source ZIP, checksums and license status accompany the downloads.
 
 Follow [setup](docs/SETUP.md), then build without replacing another installation:
 

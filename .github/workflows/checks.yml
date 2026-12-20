@@ -43,6 +43,7 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           export LOI_VERSION="${RELEASE_TAG#v}"
+          export LOI_BUILD="$GITHUB_RUN_NUMBER"
           python3 scripts/package-release.py
       - name: Publish preview assets
         env:
@@ -51,7 +52,7 @@ jobs:
         run: |
           version="${RELEASE_TAG#v}"
           gh release create "$RELEASE_TAG" \
-            "dist/loi-community-${version}-macos-arm64.zip" \
+            "dist/loi-community-${version}-macos-universal.dmg" \
             "dist/loi-community-${version}-source.zip" \
             "dist/SHA256SUMS-${version}.txt" \
             --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
