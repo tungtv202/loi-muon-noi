@@ -7,6 +7,7 @@ PATTERNS = (
     'LICENSE', 'LICENSE-PENDING.md', 'SECURITY.md', 'THIRD_PARTY_NOTICES.md',
     'docs/SETUP.md', 'docs/PRIVACY.md', 'docs/ARCHITECTURE.md',
     'docs/RELEASE_CHECKLIST.md', 'docs/VALIDATION.md',
+    'docs/RELEASE_NOTES.md',
     'docs/images/dictation.png', 'docs/images/meeting.png',
     'docs/images/dictionary.png', 'docs/images/settings.png',
     'Sources/Loi/*.swift', 'Tests/LoiTests/*.swift',

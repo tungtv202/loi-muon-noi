@@ -25,6 +25,7 @@ struct CommandTapRecognizer {
     var targetKey:UInt16=54
     private var down:Set<UInt16>=[]
     private var began:Double?
+    init(targetKey:UInt16=54) { self.targetKey=targetKey }
     mutating func reset() { down=[]; began=nil }
     mutating func receive(_ input:Input)->Bool {
         switch input {

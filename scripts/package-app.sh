@@ -21,7 +21,8 @@ import os,plistlib
 from pathlib import Path
 info=dict(CFBundleExecutable='Loi',CFBundleIdentifier='org.loi.community',CFBundleName='Lời Community',
           CFBundleDisplayName='Lời Community',CFBundlePackageType='APPL',CFBundleIconFile='LoiAppIcon.icns',
-          CFBundleShortVersionString=os.environ['LOI_VERSION'],CFBundleVersion=os.environ['LOI_BUILD'],
+          CFBundleShortVersionString=os.environ['LOI_VERSION'].split('-')[0],CFBundleVersion=os.environ['LOI_BUILD'],
+          LoiReleaseVersion=os.environ['LOI_VERSION'],
           LSMinimumSystemVersion='15.0',NSHighResolutionCapable=True,
           NSMicrophoneUsageDescription='Lời dùng microphone để nhập giọng nói và ghi cuộc họp.',
           NSScreenCaptureUsageDescription='Lời thu âm thanh hệ thống để chép lời cuộc họp.',
